@@ -1,0 +1,47 @@
+{%extends "base.html"%}
+{%block content%}
+    
+<div class="card">
+    <div class="card-header">
+        <h2>
+            {%if inscripcion%}
+            Editar
+            {%else%}
+            Nueva
+            {%endif%}
+            Inscripcion</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <div class="mb-3">
+                <label for="" class="form-label">Fecha</label>
+                <input type="date" class="form-control" name="fecha" required
+                value="{{inscripcion.fecha if inscripcion else ''}}">
+            </div>
+
+            <div class="mb-3">
+                <label for="" class="form-label">Estudiante</label>
+                <select class="form-select" name="estudiante_id" id="" required>
+                    <option value="{{inscripcion.estudiante_id if inscripcion else ''}}">
+                        {{inscripcion.nombre if inscripcion else '--SELECCIONE UN ESTUDIANTE--'}}</option>
+                    {%for item in estudiantes%}
+                        <option value="{{item.id}}">{{item.nombre}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label for="" class="form-label">Cursos</label>
+                <select class="form-select" name="curso_id" id="" required>
+                    <option value="{{inscripcion.curso_id if inscripcion else ''}}">
+                        {{inscripcion.curso if inscripcion else '--SELECCIONE UN CURSO--'}}</option>
+                    {%for item in cursos%}
+                        <option value="{{item.id}}">{{item.descripcion}}</option>
+                    {%endfor%}
+                </select>
+            </div>
+            <button class=" btn btn-primary" type="submit">Registrar</button>
+        </form>
+    </div>
+</div>
+{%endblock%}

@@ -1,0 +1,39 @@
+{%extends "base.html"%}
+{%block content%}
+
+
+<div class="card">
+    <div class="card-header">
+        <h2>
+            {%if estudiante%}
+            Editar
+            {%else%}
+            Nuevo
+            {%endif%}
+            Estudiante</h2>
+    </div>
+    <div class="card-body">
+        <form action="" method="POST">
+            <div class="mb-3">
+                <label for="" class="form-label">Nombres</label>
+                <input type="text" class="form-control" name="nombres" required
+                value="{{estudiante.nombre if estudiante else ''}}">
+            </div>
+
+            <div class="mb-3">
+                <label for="" class="form-label">Apellidos</label>
+                <input type="text" class="form-control" name="apellidos" required
+                value="{{estudiante.apellifos if estudiante else ''}}">
+            </div>
+
+            <div class="mb-3">
+                <label for="" class="form-label">Fecha Nacimiento</label>
+                <input type="date" class="form-control" name="fecha_nac" required
+                value="{{estudiante.fecha_nacimiento if estudiante else ''}}">
+            </div>
+            <button class=" btn btn-primary" type="submit">Registrar</button>
+        </form>
+    </div>
+</div>
+
+{%endblock%}

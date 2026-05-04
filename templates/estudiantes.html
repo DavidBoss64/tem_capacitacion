@@ -1,0 +1,32 @@
+{%extends "base.html"%}
+{%block content%}
+    <a href="{{url_for('nuevo_estudiante')}}" class="btn btn-success mb-2">Nuevo</a>
+        <h1>Estudiantes</h1>
+
+        <table class="table table-stiped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Fecha Nac</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for estudiante in estudiantes%}
+                <tr>
+                    <td>{{estudiante.id}}</td>
+                    <td>{{estudiante.nombre}}</td>
+                    <td>{{estudiante.apellifos}}</td>
+                    <td>{{estudiante.fecha_nacimiento}}</td>
+                    <td>
+                        <a href="{{url_for('editar_estudiante',id=estudiante.id)}}" class="btn btn-secondary">Editar</a>
+                        <a href="{{url_for('eliminar_estudiante',id=estudiante.id)}}" class="btn btn-danger"
+                        onclick="return(confirm('Estas seguro de eliminar?'))">Eliminar</a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+{%endblock%}

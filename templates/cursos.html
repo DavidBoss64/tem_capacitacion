@@ -1,0 +1,31 @@
+{%extends "base.html"%}
+{%block content%}
+
+<h1>Cursos</h1>
+
+<a href="{{url_for('nuevo_curso')}}" class="btn btn-success mb-2">Nuevo</a>
+
+<table class="table table-stiped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Id</th>
+                    <th>Descripcion</th>
+                    <th>Horas</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {%for curso in cursos%}
+                <tr>
+                    <td>{{curso.id}}</td>
+                    <td>{{curso.descripcion}}</td>
+                    <td>{{curso.horas}}</td>
+                    <td>
+                        <a href="{{url_for('editar_curso', id=curso.id)}}" class="btn btn-warning">Editar</a>
+                        <a href="{{url_for('eliminar_curso', id=curso.id)}}" class="btn btn-danger" onclick="return(confirm('Estas seguro?'))">Eliminar</a>
+                    </td>
+                </tr>
+                {%endfor%}
+            </tbody>
+        </table>
+{%endblock%}
